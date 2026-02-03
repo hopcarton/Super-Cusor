@@ -1,0 +1,55 @@
+{
+  "manifest_version": 3,
+  "name": "Super Cursor - Custom Mouse Pointer",
+  "short_name": "Super Cursor",
+  "version": "1.0.1",
+  "description": "Biến con trỏ chuột của bạn thành phong cách riêng với bộ sưu tập độc đáo, hiệu ứng click ripple sống động.",
+  "author": "Antigravity",
+  "offline_enabled": true,
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "Image/cursor/arrow_classic.png",
+      "32": "Image/cursor/arrow_classic.png",
+      "48": "Image/cursor/arrow_classic.png",
+      "128": "Image/cursor/arrow_classic.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "Image/cursor/*.png"
+      ],
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ]
+    }
+  ],
+  "icons": {
+    "16": "Image/cursor/arrow_classic.png",
+    "32": "Image/cursor/arrow_classic.png",
+    "48": "Image/cursor/arrow_classic.png",
+    "128": "Image/cursor/arrow_classic.png"
+  }
+}
